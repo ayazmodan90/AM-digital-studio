@@ -2,87 +2,109 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { Menu, X, Lock } from "lucide-react";
 
-const links = [
-  { name: "Home", href: "/#home" },
-  { name: "About", href: "/#about" },
-  { name: "Services", href: "/#services" },
-  { name: "Portfolio", href: "/#portfolio" },
-  { name: "Pricing", href: "/#pricing" },
-  { name: "Contact", href: "/#contact" },
+const navLinks = [
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  { name: "Services", href: "#services" },
+  { name: "Projects", href: "#projects" },
+  { name: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#08080d]/90 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#08080d]/95 backdrop-blur-xl">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 lg:px-8">
+
+        {/* Company Logo */}
         <Link
           href="/#home"
-          onClick={() => setOpen(false)}
           className="flex items-center gap-3"
+          onClick={() => setMenuOpen(false)}
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-blue-500 text-xl font-black text-white">
-            AM
-          </span>
+          <div className="relative h-12 w-12 overflow-hidden rounded-xl">
+            <Image
+              src="/images/am-logo.png"
+              alt="AM Digital Studio Logo"
+              fill
+              priority
+              className="object-contain"
+            />
+          </div>
 
-          <span className="text-lg font-bold text-white">
-            Digital Studio
-          </span>
+          <div className="flex flex-col">
+            <span className="text-xl font-bold tracking-tight text-white">
+              AM Digital
+              <span className="text-violet-400"> Studio</span>
+            </span>
+            <span className="text-[10px] tracking-[0.2em] text-gray-400">
+              DIGITAL SOLUTIONS
+            </span>
+          </div>
         </Link>
 
+        {/* Desktop Navigation */}
         <div className="hidden items-center gap-7 lg:flex">
-          {links.map((link) => (
+          {navLinks.map((link) => (
             <Link
               key={link.name}
-              href={link.href}
-              className="text-sm font-medium text-gray-300 transition hover:text-violet-400"
+              href={`/${link.href}`}
+              className="text-sm font-medium text-gray-300 transition-colors hover:text-violet-400"
             >
               {link.name}
             </Link>
           ))}
         </div>
 
+        {/* Desktop Admin Button */}
         <Link
-          href="/#quote"
-          className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-blue-500 px-5 py-2.5 text-sm font-semibold text-white lg:flex"
+          href="/admin/login"
+          className="hidden items-center gap-2 rounded-xl border border-violet-500/40 bg-violet-500/10 px-5 py-2.5 text-sm font-semibold text-violet-300 transition hover:bg-violet-500 hover:text-white lg:flex"
         >
-          Get a Quote <ArrowUpRight size={16} />
+          <Lock size={16} />
+          Admin Login
         </Link>
 
+        {/* Mobile Menu Button */}
         <button
           type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
           className="rounded-lg border border-white/10 p-2 text-white lg:hidden"
         >
-          {open ? <X /> : <Menu />}
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </nav>
 
-      {open && (
-        <div className="space-y-1 border-t border-white/10 px-5 pb-5 lg:hidden">
-          {links.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="block rounded-lg px-3 py-3 text-gray-300 hover:bg-white/5"
-            >
-              {link.name}
-            </Link>
-          ))}
+      {/* Mobile Navigation */}
+      {menuOpen && (
+        <div className="border-t border-white/10 bg-[#08080d] px-5 py-4 lg:hidden">
+          <div className="flex flex-col gap-2">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={`/${link.href}`}
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-4 py-3 text-gray-300 transition hover:bg-white/5 hover:text-violet-400"
+              >
+                {link.name}
+              </Link>
+            ))}
 
-          <Link
-            href="/#quote"
-            onClick={() => setOpen(false)}
-            className="mt-3 block rounded-xl bg-violet-600 px-4 py-3 text-center font-semibold text-white"
-          >
-            Get a Quote
-          </Link>
+            <Link
+              href="/admin/login"
+              onClick={() => setMenuOpen(false)}
+              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-3 font-semibold text-white"
+            >
+              <Lock size={16} />
+              Admin Login
+            </Link>
+          </div>
         </div>
       )}
     </header>
