@@ -6,11 +6,11 @@ import Image from "next/image";
 import { Menu, X, Lock } from "lucide-react";
 
 const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Projects", href: "#projects" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", href: "/#home" },
+  { name: "About", href: "/#about" },
+  { name: "Services", href: "/#services" },
+  { name: "Projects", href: "/#projects" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {
@@ -18,32 +18,23 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#08080d]/95 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 lg:px-8">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 lg:px-8">
 
-        {/* Company Logo */}
+        {/* Premium Company Logo */}
         <Link
           href="/#home"
-          className="flex items-center gap-3"
           onClick={() => setMenuOpen(false)}
+          className="flex shrink-0 items-center"
         >
-          <div className="relative h-12 w-12 overflow-hidden rounded-xl">
+          <div className="relative h-16 w-44 sm:h-20 sm:w-52 lg:h-24 lg:w-64">
             <Image
               src="/images/am-logo.png"
-              alt="AM Digital Studio Logo"
+              alt="AM Digital Studio"
               fill
               priority
-              className="object-contain"
+              sizes="(max-width: 640px) 176px, (max-width: 1024px) 208px, 256px"
+              className="object-contain object-left"
             />
-          </div>
-
-          <div className="flex flex-col">
-            <span className="text-xl font-bold tracking-tight text-white">
-              AM Digital
-              <span className="text-violet-400"> Studio</span>
-            </span>
-            <span className="text-[10px] tracking-[0.2em] text-gray-400">
-              DIGITAL SOLUTIONS
-            </span>
           </div>
         </Link>
 
@@ -52,7 +43,7 @@ export default function Navbar() {
           {navLinks.map((link) => (
             <Link
               key={link.name}
-              href={`/${link.href}`}
+              href={link.href}
               className="text-sm font-medium text-gray-300 transition-colors hover:text-violet-400"
             >
               {link.name}
@@ -60,7 +51,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Desktop Admin Button */}
+        {/* Admin Login */}
         <Link
           href="/admin/login"
           className="hidden items-center gap-2 rounded-xl border border-violet-500/40 bg-violet-500/10 px-5 py-2.5 text-sm font-semibold text-violet-300 transition hover:bg-violet-500 hover:text-white lg:flex"
@@ -69,7 +60,7 @@ export default function Navbar() {
           Admin Login
         </Link>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Menu */}
         <button
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -81,16 +72,15 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile Navigation */}
       {menuOpen && (
         <div className="border-t border-white/10 bg-[#08080d] px-5 py-4 lg:hidden">
           <div className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
-                href={`/${link.href}`}
+                href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-4 py-3 text-gray-300 transition hover:bg-white/5 hover:text-violet-400"
+                className="rounded-lg px-4 py-3 text-gray-300 hover:bg-white/5 hover:text-violet-400"
               >
                 {link.name}
               </Link>
